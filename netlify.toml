@@ -1,0 +1,59 @@
+# Netlify Configuration File
+# This file is optional but helps Netlify understand your site better
+
+[build]
+  # Publish directory (not needed for static sites, but good practice)
+  publish = "."
+  
+  # No build command needed for static HTML sites
+  command = "echo 'No build needed - static HTML site'"
+
+# Redirect rules (if needed in the future)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Headers for better performance and security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security headers
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Cache headers for static assets
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Forms configuration (already using FormSubmit, but good to have)
+# If you want to use Netlify Forms instead of FormSubmit:
+# Just add data-netlify="true" to your form element
+
+# Custom 404 page (uses index.html for SPA-like behavior)
+# [[redirects]]
+#   from = "/404"
+#   to = "/index.html"
+#   status = 404
